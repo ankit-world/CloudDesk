@@ -13,7 +13,13 @@ _request_id: ContextVar[str | None] = ContextVar("request_id", default=None)
 _workflow_id: ContextVar[str | None] = ContextVar("workflow_id", default=None)
 
 # Attributes every LogRecord has. Anything else came from `extra=`.
-_STANDARD_ATTRS = frozenset(vars(logging.makeLogRecord({}))) | {"message", "asctime", "taskName"}
+# uvicorn's `color_message` only repeats the message with terminal colour codes.
+_IGNORED_ATTRS = frozenset(vars(logging.makeLogRecord({}))) | {
+    "message",
+    "asctime",
+    "taskName",
+    "color_message",
+}
 _UVICORN_LOGGERS = ("uvicorn", "uvicorn.error", "uvicorn.access")
 
 
@@ -45,7 +51,7 @@ class JsonFormatter(logging.Formatter):
             "workflow_id": _workflow_id.get(),
         }
         for key, value in vars(record).items():
-            if key not in _STANDARD_ATTRS and key not in entry:
+            if key not in _IGNORED_ATTRS and key not in entry:
                 entry[key] = value
         if record.exc_info:
             entry["exception"] = self.formatException(record.exc_info)

@@ -8,8 +8,10 @@ authors = [
 ]
 requires-python = ">=3.12"
 dependencies = [
+    "fastapi>=0.170.9",
     "langchain>=1.7.1",
     "pydantic-settings>=2.16.4",
+    "uvicorn>=0.58.0",
 ]
 
 # An application run from the repository root, not a library to install.
@@ -32,6 +34,7 @@ select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "ASYNC"]
 
 [dependency-groups]
 dev = [
+    "httpx2>=2.18.4",
     "pytest>=9.2.0",
     "ruff>=0.17.8",
 ]

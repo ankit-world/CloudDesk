@@ -3,7 +3,7 @@
 Source of truth for routes and payloads. When a route changes, update this file, `backend/app/schemas/`
 and `frontend/lib/types.ts` in the same change.
 
-**Status: draft, nothing implemented yet.** `CLAUDE.md` fixes the route groups, roles, enums, evidence
+**Status: draft. Only the health routes (section 3) are implemented.** `CLAUDE.md` fixes the route groups, roles, enums, evidence
 shape and main status codes. The remaining field names and query parameters were chosen here to
 complete the contract. Confirm each group when its phase starts. Section 13 lists the choices that most
 need a decision.
@@ -13,7 +13,8 @@ need a decision.
 - Base path is `/api/v1`. Health routes have no prefix.
 - JSON bodies, `snake_case` fields, UTC ISO 8601 timestamps.
 - Send `Authorization: Bearer <jwt>` on every `/api/v1` route except demo login.
-- Every response carries `X-Request-ID`. A safe value sent by the client is echoed; otherwise one is created.
+- Every response carries `X-Request-ID`, except CORS preflight replies. A client value is echoed if it is
+  1 to 128 letters, digits, `.`, `_` or `-`; otherwise a UUID is created.
 - Ids are UUID strings. Ticket paths accept the UUID or the ticket number, such as `CD-1002`.
 - Lists take `limit` (default 50, maximum 200) and `offset` (default 0), and return `Page<T>`.
 - "Role" below is the minimum role: `viewer` < `agent` < `admin`.
@@ -71,6 +72,7 @@ interface Readiness {
 }
 ```
 
+Until the clients exist, `/health/ready` checks configuration only and does not connect to anything.
 `detail` never contains a URL, password or key. These routes need no token.
 
 ## 4. Auth

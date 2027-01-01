@@ -136,13 +136,13 @@ Update each row in place. Do not mark a row done from intention.
 
 | Surface | State on 2027-01-01 |
 |---|---|
-| Implemented | P1-1 only: package layout, settings (`backend/app/core/config.py`), JSON logging (`backend/app/core/logging.py`), ruff and pytest configuration. No HTTP app, agents, RAG, database, sample data, frontend, `Makefile`, or `.env.example`. |
-| Validated locally | P1-1: unit tests and `ruff check` pass on Windows with Python 3.12. |
-| Git | Project documents are committed. P1-1 is on `feature/backend-config-logging` and is not merged. |
+| Implemented | P1-1: package layout, settings, JSON logging, ruff and pytest configuration. P1-2: FastAPI app (`backend/app/main.py`), health routes, request-id middleware, CORS. `/health/ready` checks configuration only. No agents, RAG, database, sample data, frontend, `Makefile`, or `.env.example`. |
+| Validated locally | P1-1 and P1-2: unit and API tests and `ruff check` pass on Windows with Python 3.12. Health routes, request ids, and JSON access logs were also checked on a running uvicorn server. |
+| Git | P1-1 is merged into `development`. P1-2 is on `feature/backend-health-request-id` and is not merged. |
 | Cloud credentials | None used. |
 | Applied to a real account | Nothing. |
 | GitHub Actions | Workflow files are not in the repo. None have been executed. |
-| Phase plan | Phase 1 in progress (P1-1 of five sub-tasks in `TASKS.md`). Phases 2-13 not started. |
+| Phase plan | Phase 1 in progress (P1-1 merged, P1-2 in review; five sub-tasks in `TASKS.md`). Phases 2-13 not started. |
 | Earlier claim, not true here | Until 2027-01-01 this table said Phases 1 and 2 were implemented, with 68 offline tests passing, on branch `feat/Phase2_Persistence_and_demo_data`. Neither that branch nor that code is in this checkout or in its local copy of the remote branches. If the code exists elsewhere, bring it in and rerun its tests before restoring the claim. |
 
 ## Open questions from `CLAUDE.md` §20

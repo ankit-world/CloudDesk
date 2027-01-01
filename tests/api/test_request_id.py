@@ -7,7 +7,6 @@ import pytest
 from fastapi.responses import StreamingResponse
 from fastapi.testclient import TestClient
 
-from app.core.config import get_settings
 from app.main import create_app
 
 HEADER = "X-Request-ID"
@@ -17,7 +16,6 @@ ORIGIN = "http://console.test"
 @pytest.fixture
 def client(monkeypatch):
     monkeypatch.setenv("CORS_ORIGINS", ORIGIN)
-    get_settings.cache_clear()
     app = create_app()
 
     @app.get("/boom")
@@ -32,8 +30,7 @@ def client(monkeypatch):
 
         return StreamingResponse(body())
 
-    yield TestClient(app)
-    get_settings.cache_clear()
+    return TestClient(app)
 
 
 def test_n3_creates_a_new_uuid_for_each_request(client):

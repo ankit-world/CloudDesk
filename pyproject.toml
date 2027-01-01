@@ -23,6 +23,9 @@ package = false
 testpaths = ["tests"]
 pythonpath = ["backend", "."]
 addopts = ["--import-mode=importlib"]
+asyncio_mode = "auto"
+asyncio_default_fixture_loop_scope = "session"
+asyncio_default_test_loop_scope = "session"
 
 [tool.ruff]
 line-length = 100
@@ -36,5 +39,6 @@ select = ["E", "F", "W", "I", "UP", "B", "C4", "SIM", "ASYNC"]
 dev = [
     "httpx2>=2.18.4",
     "pytest>=9.2.0",
+    "pytest-asyncio>=1.5.0",
     "ruff>=0.17.8",
 ]

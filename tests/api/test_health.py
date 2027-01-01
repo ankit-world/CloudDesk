@@ -9,7 +9,7 @@ from app.main import create_app
 
 def client_with(**settings) -> TestClient:
     app = create_app()
-    app.dependency_overrides[get_settings] = lambda: Settings(_env_file=None, **settings)
+    app.dependency_overrides[get_settings] = lambda: Settings(**settings)
     return TestClient(app)
 
 

@@ -10,13 +10,9 @@ PRIVATE_SECRET = "private-value-" + "x" * 32
 
 @pytest.fixture(autouse=True)
 def clean_environment(monkeypatch):
-    """Ignore the developer's own environment and `.env` file."""
+    """Remove the values set in conftest.py, so these tests see the real defaults."""
     for name in Settings.model_fields:
         monkeypatch.delenv(name.upper(), raising=False)
-    monkeypatch.setitem(Settings.model_config, "env_file", None)
-    get_settings.cache_clear()
-    yield
-    get_settings.cache_clear()
 
 
 def test_f14_defaults_need_no_key_or_service():

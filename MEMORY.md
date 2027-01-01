@@ -30,6 +30,8 @@ Durable facts for this repository. `CLAUDE.md` wins if this file drifts. Update 
 - 2026-11-21 - Phase 2: the demo bootstrap loads profiles, customers, subscriptions, workspaces, products, support_articles (15 KB articles), incidents, tickets and one ticket_message each. It runs only when `DEMO_MODE=true` and there are no customers and no tickets. Tickets start `new` with no category or severity; the workflow sets them.
 - 2026-11-21 - Phase 2: `sample_data/previous_resolutions.json` is NOT loaded into the database (there is no table for it among the 16). The Knowledge Agent reads it directly for similar cases in Phase 8.
 - 2026-11-21 - Phase 2: `database/seed.sql` is generated from the same records by `scripts/generate_seed_sql.py`; a test fails if it is stale. `database/schema.sql` was bootstrapped from the models and is now hand-owned. Migration 0001 copies it, 0002 copies `rls_policies.sql`.
+- 2027-01-01 - P1-1: Python 3.12. The project is a `uv` application, not an installable package, so the `src/clouddesk` starter was removed. Import the backend as `app.*` (from `backend/`) and `agents`, `rag`, `memory`, and `integrations` from the repository root. Pytest sets both paths itself; other commands need `PYTHONPATH`.
+- 2027-01-01 - N1: `ENVIRONMENT` is `dev`, `staging`, or `prod`. Outside `dev`, settings refuse to load with the demo JWT secret or one shorter than 32 bytes.
 
 ## Roles
 
@@ -134,13 +136,13 @@ Update each row in place. Do not mark a row done from intention.
 
 | Surface | State on 2027-01-01 |
 |---|---|
-| Implemented | Project documents and the `uv` starter package (`src/clouddesk/`, which only prints a greeting). No backend, agents, RAG, database, sample data, frontend, tests, `Makefile`, or `.env.example`. |
-| Validated locally | Nothing. There is no test suite yet. |
-| Git | Local and remote `main`, `testing`, and `development` hold only starter files. The project documents are untracked on `development`. |
+| Implemented | P1-1 only: package layout, settings (`backend/app/core/config.py`), JSON logging (`backend/app/core/logging.py`), ruff and pytest configuration. No HTTP app, agents, RAG, database, sample data, frontend, `Makefile`, or `.env.example`. |
+| Validated locally | P1-1: unit tests and `ruff check` pass on Windows with Python 3.12. |
+| Git | Project documents are committed. P1-1 is on `feature/backend-config-logging` and is not merged. |
 | Cloud credentials | None used. |
 | Applied to a real account | Nothing. |
 | GitHub Actions | Workflow files are not in the repo. None have been executed. |
-| Phase plan | Phase 1 in progress (starter package only). Phases 2-13 not started. |
+| Phase plan | Phase 1 in progress (P1-1 of five sub-tasks in `TASKS.md`). Phases 2-13 not started. |
 | Earlier claim, not true here | Until 2027-01-01 this table said Phases 1 and 2 were implemented, with 68 offline tests passing, on branch `feat/Phase2_Persistence_and_demo_data`. Neither that branch nor that code is in this checkout or in its local copy of the remote branches. If the code exists elsewhere, bring it in and rerun its tests before restoring the claim. |
 
 ## Open questions from `CLAUDE.md` §20
@@ -152,11 +154,8 @@ Update each row in place. Do not mark a row done from intention.
 
 ## Open questions from this repository
 
-- Python version: `CLAUDE.md` §10 says 3.12, but `.python-version` and the existing `.venv` are 3.11 and `pyproject.toml` allows `>=3.11`.
-- Package layout: `uv` created `src/clouddesk/`, but `CLAUDE.md` §4.3 puts code in `backend/app/`, `agents/`, `rag/`, and `memory/`. Settle this in Phase 1.
 - Remote: `origin` is `https://github.com/ankit-world/CloudDesk.git`, but `CLAUDE.md` §14 names `https://github.com/anulsasidharan/CloudDesk.git`.
 - Middleware order: `CLAUDE.md` §9 says "outermost last" but lists CORS first. The 2026-10-25 decision puts CORS outermost. Confirm in Phase 3.
-- `.gitignore` does not yet cover `.env`, `data/`, `*.db`, `terraform.tfvars`, `backend.hcl`, or `tfplan`, which `CLAUDE.md` §18 rule 11 says must never be committed.
 - `docs/API_CONTRACT.md` is a draft. Its section 13 lists the choices to confirm.
 
 ## Update protocol

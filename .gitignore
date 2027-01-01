@@ -1,10 +1,35 @@
-# Python-generated files
+# Python
 __pycache__/
 *.py[oc]
 build/
 dist/
 wheels/
 *.egg-info
-
-# Virtual environments
 .venv
+.pytest_cache/
+.ruff_cache/
+.coverage
+htmlcov/
+
+# Secrets and local settings
+.env
+.env.*
+!.env.example
+.claude/settings.local.json
+
+# Local databases and checkpoints
+/data/
+*.db
+*.db-*
+
+# Terraform
+.terraform/
+terraform.tfvars
+backend.hcl
+tfplan
+*.tfstate
+*.tfstate.*
+
+# Frontend
+node_modules/
+.next/

@@ -22,7 +22,7 @@ Do not stack a branch on another feature branch. Merge the predecessors named un
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P1-1 · Project layout, settings, and JSON logging | `feature/backend-config-logging` | Pending ❌ |
+| P1-1 · Project layout, settings, and JSON logging | `feature/backend-config-logging` | Completed ✅ |
 | P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | Pending ❌ |
 | P1-3 · Offline pytest harness | `feature/test-harness-offline` | Pending ❌ |
 | P1-4 · Makefile and `.env.example` | `feature/makefile-env-example` | Pending ❌ |
@@ -282,7 +282,7 @@ P1 Runtime
 
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
-| 1 | Runtime skeleton | 5 | 0 |
+| 1 | Runtime skeleton | 5 | 1 |
 | 2 | Persistence and demo data | 4 | 0 |
 | 3 | Identity and request guards | 4 | 0 |
 | 4 | Support API | 4 | 0 |
@@ -296,4 +296,4 @@ P1 Runtime
 | 12 | Console shell | 5 | 0 |
 | 13 | Ticket workflow screen | 5 | 0 |
 | 14 | Evaluation and delivery | 8 | 0 |
-| **Total** | | **71** | **0** |
+| **Total** | | **71** | **1** |

@@ -98,6 +98,7 @@ def test_uvicorn_logs_are_json(read_logs):
     access.addHandler(logging.StreamHandler())
     access.propagate = False
     setup_logging()
-    access.info("GET /health")
+    access.info("GET /health", extra={"color_message": "\x1b[1mGET /health"})
     [entry] = read_logs()
     assert entry["logger"] == "uvicorn.access"
+    assert "color_message" not in entry

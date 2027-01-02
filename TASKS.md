@@ -34,12 +34,12 @@ Do not stack a branch on another feature branch. Merge the predecessors named un
 
 > Depends on: P1-1 and P1-3. Unblocks: Phases 3 to 9.
 > Merge order: P2-1 first. P2-2 and P2-3 in parallel after it. P2-4 after both.
-> P2-3 includes the async engine, sessions, `create_tables()`, and the database readiness check.
+> P2-3 includes the async engine, sessions, `create_tables()` (SQLite only; Postgres uses the scripts in `database/`, which add RLS), and the database readiness check.
 > P2-4 includes the 15 knowledge articles and the generated `database/seed.sql`.
 
 | Task | Branch | Status |
 |------|--------|--------|
-| P2-1 · SQLAlchemy entities and category enum | `feature/sqlalchemy-entities` | Pending ❌ |
+| P2-1 · SQLAlchemy entities and category enum | `feature/sqlalchemy-entities` | Completed ✅ |
 | P2-2 · Postgres schema, RLS, and migrations | `feature/postgres-schema-rls` | Pending ❌ |
 | P2-3 · Repository layer | `feature/repository-layer` | Pending ❌ |
 | P2-4 · Sample data and demo bootstrap | `feature/sample-data-bootstrap` | Pending ❌ |
@@ -284,7 +284,7 @@ P1 Runtime
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
 | 1 | Runtime skeleton | 5 | 5 |
-| 2 | Persistence and demo data | 4 | 0 |
+| 2 | Persistence and demo data | 4 | 1 |
 | 3 | Identity and request guards | 4 | 0 |
 | 4 | Support API | 4 | 0 |
 | 5 | Knowledge pipeline | 4 | 0 |
@@ -297,4 +297,4 @@ P1 Runtime
 | 12 | Console shell | 5 | 0 |
 | 13 | Ticket workflow screen | 5 | 0 |
 | 14 | Evaluation and delivery | 8 | 0 |
-| **Total** | | **71** | **5** |
+| **Total** | | **71** | **6** |

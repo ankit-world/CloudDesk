@@ -37,6 +37,7 @@ Durable facts for this repository. `CLAUDE.md` wins if this file drifts. Update 
 - 2027-01-02 - N2 (P1-5): all code shares `get_redis()`, which returns text values. A blank `REDIS_URL` uses fakeredis, whose data is per process and lost on restart; outside `dev` this logs a warning. Calls time out after 2 seconds with one retry, so callers must handle `RedisError`.
 - 2027-01-02 - F9 (P2-1): the database itself allows one active run per ticket, one pending approval per run, and no approval decision without a person and a time. A crashed run left as `running` blocks its ticket until it is marked `failed`; Phase 10 must handle that.
 - 2027-01-02 - P2-1: enums are `varchar(32)` with CHECK constraints. Prices are whole US cents. The current plan is stored only on `customers.plan`. Relationships never load implicitly, and no delete cascades.
+- 2027-01-02 - P2-2: all 16 tables have RLS and there are no policies, so `anon` and `authenticated` can reach no table; the browser gets data only through the backend. The backend must connect as the table owner or `service_role`. `create_tables()` (P2-3) must run on SQLite only, because tables it created in Postgres would have no RLS. Tests compare `database/schema.sql` with the models statement by statement.
 
 ## Roles
 
@@ -141,20 +142,20 @@ Update each row in place. Do not mark a row done from intention.
 
 | Surface | State on 2027-01-02 |
 |---|---|
-| Implemented | P1-1: package layout, settings, JSON logging, ruff and pytest configuration. P1-2: FastAPI app (`backend/app/main.py`), health routes, request-id middleware, CORS. `/health/ready` pings Redis and checks configuration for the rest. P1-3: offline pytest harness (`tests/conftest.py`). P1-4: `Makefile` (`setup`, `backend`, `test`, `lint`, `format`) and `.env.example`. P1-5: Redis client with fakeredis fallback (`backend/app/core/redis.py`). P2-1: the 16 SQLAlchemy models (`backend/app/models/entities.py`) and shared enums (`backend/app/schemas/common.py`). No database connection in the app yet, and no agents, RAG, sample data, or frontend. |
-| Validated locally | P1-1 to P2-1: unit and API tests and `ruff check` pass on Windows with Python 3.12. Health routes, request ids, and JSON access logs were also checked on a running uvicorn server. All Makefile targets except `backend` and `format` ran on Windows (`cmd` and Git Bash) and Linux; those two ran in Git Bash only. The Redis client and readiness check were also run against a password-protected Redis 7 container. The model tests were also run against a Postgres 17 container. |
-| Git | Phase 1 is merged into `development`. P2-1 is on `feature/sqlalchemy-entities` and is not merged. |
+| Implemented | P1-1: package layout, settings, JSON logging, ruff and pytest configuration. P1-2: FastAPI app (`backend/app/main.py`), health routes, request-id middleware, CORS. `/health/ready` pings Redis and checks configuration for the rest. P1-3: offline pytest harness (`tests/conftest.py`). P1-4: `Makefile` (`setup`, `backend`, `test`, `lint`, `format`) and `.env.example`. P1-5: Redis client with fakeredis fallback (`backend/app/core/redis.py`). P2-1: the 16 SQLAlchemy models (`backend/app/models/entities.py`) and shared enums (`backend/app/schemas/common.py`). P2-2: `database/schema.sql`, `rls_policies.sql` and migrations 0001 and 0002; `seed.sql` comes with P2-4. No database connection in the app yet, and no agents, RAG, sample data, or frontend. |
+| Validated locally | P1-1 to P2-2: unit and API tests and `ruff check` pass on Windows with Python 3.12. Health routes, request ids, and JSON access logs were also checked on a running uvicorn server. All Makefile targets except `backend` and `format` ran on Windows (`cmd` and Git Bash) and Linux; those two ran in Git Bash only. The Redis client and readiness check were also run against a password-protected Redis 7 container. The model tests were also run against a Postgres 17 container, and so were the P2-2 scripts, with stand-ins for Supabase's roles. They have not been run on a real Supabase project. |
+| Git | Phase 1 is merged into `development`. P2-1 is merged too. P2-2 is on `feature/postgres-schema-rls` and is not merged. |
 | Cloud credentials | None used. |
 | Applied to a real account | Nothing. |
 | GitHub Actions | Workflow files are not in the repo. None have been executed. |
-| Phase plan | Phase 1 validated locally and merged. Phase 2 in progress (P2-1 in review; see `TASKS.md`). Phases 3-13 not started. |
+| Phase plan | Phase 1 validated locally and merged. Phase 2 in progress (P2-1 merged, P2-2 in review; see `TASKS.md`). Phases 3-13 not started. |
 | Earlier claim, not true here | Until 2027-01-01 this table said Phases 1 and 2 were implemented, with 68 offline tests passing, on branch `feat/Phase2_Persistence_and_demo_data`. Neither that branch nor that code is in this checkout or in its local copy of the remote branches. If the code exists elsewhere, bring it in and rerun its tests before restoring the claim. |
 
 ## Open questions from `CLAUDE.md` §20
 
 - A Project 1 `README.md` was referenced by the course and was not supplied. Command names in `CLAUDE.md` §14 still need to be checked against it when it appears.
 - Course paths `../docs/`, `../deployment-agent/`, and `../shared-infrastructure/` sit outside this repo. They are not copied in yet.
-- Table counts disagree across the course notes (16 or 15). The intended answer is 16 tables with RLS on all of them, `profiles` included. Close this when `database/schema.sql` and its parity test exist here.
+- Closed 2027-01-02: table counts disagreed across the course notes (16 or 15). `database/schema.sql` has 16 tables, with RLS on all of them, `profiles` included.
 - Stage documents 00–17 are not in this repo. `PLAN_PHASE.md` is derived from `CLAUDE.md`, not from those missing files.
 
 ## Open questions from this repository

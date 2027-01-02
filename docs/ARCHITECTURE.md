@@ -227,7 +227,7 @@ otherwise come from different models.
 
 ## 7. Data model
 
-Main relationships only. `database/schema.sql` is the authority for columns and constraints once written.
+Main relationships only. `database/schema.sql` is the authority for columns and constraints.
 
 ```mermaid
 erDiagram

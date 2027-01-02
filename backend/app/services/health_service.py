@@ -1,7 +1,7 @@
 """Readiness of the services the API depends on.
 
-Redis is probed. The other checks only look at configuration; replace each with a real probe when
-its client exists.
+The database and Redis are probed. The other checks only look at configuration; replace each with
+a real probe when its client exists.
 Details are public, so they name the setting to fix and never include its value.
 """
 
@@ -11,10 +11,10 @@ import logging
 from redis.exceptions import RedisError
 
 from app.core.config import Settings
+from app.core.database import get_engine, ping_database, uses_sqlite
 from app.core.redis import get_redis, uses_fake_redis
 from app.schemas.health import DependencyCheck, Readiness, ReadinessChecks
 
-_DATABASE_SCHEMES = ("sqlite+aiosqlite://", "postgresql+asyncpg://")
 _PROBE_TIMEOUT_SECONDS = 1
 
 logger = logging.getLogger(__name__)
@@ -24,13 +24,19 @@ def _check(ok: bool, configured: str, problem: str) -> DependencyCheck:
     return DependencyCheck(ok=ok, detail=f"{configured} configured" if ok else problem)
 
 
-def _database(settings: Settings) -> DependencyCheck:
-    url = settings.database_url
-    return _check(
-        url.startswith(_DATABASE_SCHEMES),
-        "sqlite" if url.startswith("sqlite") else "postgresql",
-        "DATABASE_URL must use sqlite+aiosqlite or postgresql+asyncpg",
-    )
+async def _database(settings: Settings) -> DependencyCheck:
+    try:
+        get_engine()
+    except ValueError as error:
+        return DependencyCheck(ok=False, detail=str(error))
+    try:
+        async with asyncio.timeout(_PROBE_TIMEOUT_SECONDS):
+            await ping_database()
+    except Exception as error:  # Drivers raise their own types, such as for a wrong password.
+        logger.warning("Database is not ready", extra={"error": type(error).__name__})
+        return DependencyCheck(ok=False, detail="Database is not reachable or has no tables")
+    name = "sqlite" if uses_sqlite(settings) else "postgresql"
+    return DependencyCheck(ok=True, detail=f"{name} reachable")
 
 
 async def _redis(settings: Settings) -> DependencyCheck:
@@ -62,9 +68,10 @@ def _llm(settings: Settings) -> DependencyCheck:
 
 async def check_readiness(settings: Settings) -> Readiness:
     """Report whether every dependency is usable."""
+    database, redis = await asyncio.gather(_database(settings), _redis(settings))
     checks = ReadinessChecks(
-        database=_database(settings),
-        redis=await _redis(settings),
+        database=database,
+        redis=redis,
         vector_store=_vector_store(settings),
         llm=_llm(settings),
     )

@@ -18,6 +18,7 @@ from fakeredis import TcpFakeServer
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings, get_settings
+from app.core.database import close_database, create_tables, get_engine
 from app.core.redis import get_redis
 
 # Removed when the test process exits.
@@ -103,16 +104,32 @@ def block_network():
 
 @pytest.fixture(autouse=True)
 def fresh_settings():
-    """Give each test its own settings and an empty fake Redis."""
-    get_settings.cache_clear()
-    get_redis.cache_clear()
+    """Give each test its own settings, database engine and empty fake Redis."""
+    caches = (get_settings, get_redis, get_engine)
+    for cache in caches:
+        cache.cache_clear()
     yield
-    get_settings.cache_clear()
-    get_redis.cache_clear()
+    for cache in caches:
+        cache.cache_clear()
 
 
 @pytest.fixture
-def client():
+def empty_database(tmp_path, monkeypatch):
+    """Point the settings at a new SQLite file, used by this test only."""
+    monkeypatch.setenv("DATABASE_URL", f"sqlite+aiosqlite:///{tmp_path.as_posix()}/test.db")
+    get_settings.cache_clear()
+
+
+@pytest.fixture
+async def database(empty_database):
+    """An empty database with its tables, for async tests that use `session_scope()`."""
+    await create_tables()
+    yield
+    await close_database()
+
+
+@pytest.fixture
+def client(empty_database):
     """A client for a new app, with startup and shutdown run."""
     from app.main import create_app  # Imported late so the environment is ready first.
 

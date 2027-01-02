@@ -1,0 +1,7 @@
+[
+  {"slug": "collaboration", "name": "Team Collaboration", "description": "Shared folders, comments and real-time editing for teams."},
+  {"slug": "file-storage", "name": "Cloud File Storage", "description": "Synced cloud storage with version history and a 30-day trash."},
+  {"slug": "workspaces", "name": "Workspaces", "description": "Separate areas with their own members, roles and sharing settings."},
+  {"slug": "billing", "name": "Billing", "description": "Per-seat monthly subscriptions, invoices and payment methods."},
+  {"slug": "api", "name": "API Access", "description": "REST API and integrations, with request limits set by plan."}
+]

@@ -72,6 +72,7 @@ def test_external_services_are_ready_when_configured(client_with):
 
 
 def test_unreachable_database_is_degraded(client_with, closed_port, monkeypatch):
+    monkeypatch.setattr("app.services.seed_service._STARTUP_TIMEOUT_SECONDS", 0.2)
     monkeypatch.setattr("app.services.health_service._PROBE_TIMEOUT_SECONDS", 0.2)
     url = f"postgresql+asyncpg://user:hide-me@127.0.0.1:{closed_port}/app"
     response = client_with(database_url=url).get("/health/ready")

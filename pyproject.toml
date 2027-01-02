@@ -14,6 +14,7 @@ dependencies = [
     "fastapi>=0.170.9",
     "langchain>=1.7.1",
     "pydantic-settings>=2.16.4",
+    "pyyaml>=6.0.5",
     "redis>=8.2.1",
     "sqlalchemy[asyncio]>=2.1.10",
     "uvicorn>=0.58.0",

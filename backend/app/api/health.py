@@ -1,10 +1,8 @@
 """Health routes. They have no `/api/v1` prefix and need no token."""
 
-from typing import Annotated
+from fastapi import APIRouter, Response, status
 
-from fastapi import APIRouter, Depends, Response, status
-
-from app.core.config import Settings, get_settings
+from app.core.config import get_settings
 from app.schemas.health import Health, Readiness
 from app.services.health_service import check_readiness
 
@@ -24,11 +22,9 @@ async def live() -> Health:
 
 
 @router.get("/ready", responses={503: {"model": Readiness}})
-async def ready(
-    response: Response, settings: Annotated[Settings, Depends(get_settings)]
-) -> Readiness:
+async def ready(response: Response) -> Readiness:
     """Return 200 when every dependency is usable, otherwise 503."""
-    readiness = check_readiness(settings)
+    readiness = await check_readiness(get_settings())
     if readiness.status == "degraded":
         response.status_code = status.HTTP_503_SERVICE_UNAVAILABLE
     return readiness

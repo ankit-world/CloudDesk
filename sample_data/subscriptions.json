@@ -1,0 +1,10 @@
+[
+  {"customer": "halcyon-health", "status": "active", "seats_purchased": 250, "seats_used": 231, "price_per_seat_cents": 3000, "storage_limit_gb": 5000, "renews_at": "2027-01-10T09:00:00Z"},
+  {"customer": "brightleaf-design", "status": "active", "seats_purchased": 8, "seats_used": 5, "price_per_seat_cents": 1200, "storage_limit_gb": 100, "renews_at": "2027-01-28T09:00:00Z"},
+  {"customer": "quantum-logistics", "status": "active", "seats_purchased": 60, "seats_used": 54, "price_per_seat_cents": 2000, "storage_limit_gb": 1000, "renews_at": "2027-01-22T09:00:00Z"},
+  {"customer": "pixel-forge", "status": "active", "seats_purchased": 12, "seats_used": 12, "price_per_seat_cents": 1200, "storage_limit_gb": 100, "renews_at": "2027-01-15T09:00:00Z"},
+  {"customer": "meridian-legal", "status": "active", "seats_purchased": 40, "seats_used": 37, "price_per_seat_cents": 2000, "storage_limit_gb": 1000, "renews_at": "2027-01-30T09:00:00Z"},
+  {"customer": "harbor-books", "status": "active", "seats_purchased": 6, "seats_used": 6, "price_per_seat_cents": 1200, "storage_limit_gb": 100, "renews_at": "2027-01-27T09:00:00Z"},
+  {"customer": "summit-outdoors", "status": "active", "seats_purchased": 180, "seats_used": 162, "price_per_seat_cents": 3000, "storage_limit_gb": 5000, "renews_at": "2027-01-20T09:00:00Z"},
+  {"customer": "tiny-otter", "status": "active", "seats_purchased": 5, "seats_used": 3, "price_per_seat_cents": 0, "storage_limit_gb": 5, "renews_at": null}
+]

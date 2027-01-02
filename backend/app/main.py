@@ -12,12 +12,14 @@ from app.core.database import close_database, create_tables
 from app.core.logging import setup_logging
 from app.core.redis import close_redis
 from app.middleware.request_id import REQUEST_ID_HEADER, RequestIdMiddleware
+from app.services.seed_service import bootstrap_demo_data
 
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
     try:
         await create_tables()
+        await bootstrap_demo_data()
         yield
     finally:
         await close_redis()

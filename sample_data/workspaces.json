@@ -1,0 +1,11 @@
+[
+  {"customer": "halcyon-health", "name": "Halcyon Main", "storage_used_gb": 2140.5, "member_count": 231, "settings": {"sso_enabled": true, "external_sharing": false, "mfa_required": true}},
+  {"customer": "brightleaf-design", "name": "Brightleaf Studio", "storage_used_gb": 41.2, "member_count": 5, "settings": {"sso_enabled": false, "external_sharing": true, "mfa_required": false}},
+  {"customer": "quantum-logistics", "name": "Quantum Operations", "storage_used_gb": 388.0, "member_count": 54, "settings": {"sso_enabled": false, "external_sharing": true, "mfa_required": true, "integrations": ["slack"]}},
+  {"customer": "pixel-forge", "name": "Pixel Forge", "storage_used_gb": 99.9, "member_count": 12, "settings": {"sso_enabled": false, "external_sharing": true, "mfa_required": true}},
+  {"customer": "meridian-legal", "name": "Meridian Cases", "storage_used_gb": 512.3, "member_count": 37, "settings": {"sso_enabled": false, "external_sharing": false, "mfa_required": false}},
+  {"customer": "harbor-books", "name": "Harbor Books", "storage_used_gb": 23.8, "member_count": 6, "settings": {"sso_enabled": false, "external_sharing": true, "mfa_required": false}},
+  {"customer": "summit-outdoors", "name": "Summit HQ", "storage_used_gb": 1730.0, "member_count": 162, "settings": {"sso_enabled": true, "external_sharing": true, "mfa_required": true}},
+  {"customer": "summit-outdoors", "name": "Summit Legacy 2019", "storage_used_gb": 210.4, "member_count": 4, "settings": {"sso_enabled": false, "external_sharing": false, "mfa_required": false}},
+  {"customer": "tiny-otter", "name": "Tiny Otter", "storage_used_gb": 1.7, "member_count": 3, "settings": {"sso_enabled": false, "external_sharing": true, "mfa_required": false}}
+]

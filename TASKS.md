@@ -41,7 +41,7 @@ Do not stack a branch on another feature branch. Merge the predecessors named un
 |------|--------|--------|
 | P2-1 · SQLAlchemy entities and category enum | `feature/sqlalchemy-entities` | Completed ✅ |
 | P2-2 · Postgres schema, RLS, and migrations | `feature/postgres-schema-rls` | Completed ✅ |
-| P2-3 · Repository layer | `feature/repository-layer` | Pending ❌ |
+| P2-3 · Repository layer | `feature/repository-layer` | Completed ✅ |
 | P2-4 · Sample data and demo bootstrap | `feature/sample-data-bootstrap` | Pending ❌ |
 
 ---
@@ -284,7 +284,7 @@ P1 Runtime
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
 | 1 | Runtime skeleton | 5 | 5 |
-| 2 | Persistence and demo data | 4 | 2 |
+| 2 | Persistence and demo data | 4 | 3 |
 | 3 | Identity and request guards | 4 | 0 |
 | 4 | Support API | 4 | 0 |
 | 5 | Knowledge pipeline | 4 | 0 |
@@ -297,4 +297,4 @@ P1 Runtime
 | 12 | Console shell | 5 | 0 |
 | 13 | Ticket workflow screen | 5 | 0 |
 | 14 | Evaluation and delivery | 8 | 0 |
-| **Total** | | **71** | **7** |
+| **Total** | | **71** | **8** |

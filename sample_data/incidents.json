@@ -1,0 +1,5 @@
+[
+  {"key": "sso-outage", "service": "authentication", "title": "SSO sign-in failing for some SAML customers", "description": "SAML sign-ins fail with error SSO-502 after an identity provider certificate rotation. Email and password sign-in is not affected. A fix is being rolled out.", "status": "identified", "severity": "high", "started_at": "2026-12-30T07:40:00Z", "resolved_at": null},
+  {"key": "upload-latency", "service": "file-storage", "title": "Slow file uploads", "description": "Uploads were slower than normal because of a storage node failure. No files were lost.", "status": "resolved", "severity": "medium", "started_at": "2026-12-14T13:00:00Z", "resolved_at": "2026-12-14T16:20:00Z"},
+  {"key": "webhook-delay", "service": "integrations", "title": "Delayed webhook deliveries", "description": "Webhook deliveries were delayed by up to 20 minutes. All queued deliveries were sent.", "status": "resolved", "severity": "low", "started_at": "2026-11-20T10:15:00Z", "resolved_at": "2026-11-20T12:05:00Z"}
+]

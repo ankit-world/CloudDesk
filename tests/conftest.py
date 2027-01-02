@@ -9,13 +9,16 @@ import os
 import socket
 import sys
 import tempfile
+import threading
 from ipaddress import ip_address
 from pathlib import Path
 
 import pytest
+from fakeredis import TcpFakeServer
 from fastapi.testclient import TestClient
 
 from app.core.config import Settings, get_settings
+from app.core.redis import get_redis
 
 # Removed when the test process exits.
 _TEMP_DIR = tempfile.TemporaryDirectory(prefix="clouddesk-tests-", ignore_cleanup_errors=True)
@@ -100,10 +103,12 @@ def block_network():
 
 @pytest.fixture(autouse=True)
 def fresh_settings():
-    """Let each test change environment variables without affecting the next one."""
+    """Give each test its own settings and an empty fake Redis."""
     get_settings.cache_clear()
+    get_redis.cache_clear()
     yield
     get_settings.cache_clear()
+    get_redis.cache_clear()
 
 
 @pytest.fixture
@@ -113,3 +118,23 @@ def client():
 
     with TestClient(create_app()) as test_client:
         yield test_client
+
+
+@pytest.fixture
+def closed_port():
+    """A local port that nothing listens on."""
+    with socket.socket() as sock:
+        sock.bind(("127.0.0.1", 0))
+        yield sock.getsockname()[1]  # Bound but not listening, so connections are refused.
+
+
+@pytest.fixture
+def redis_server_url():
+    """A real TCP server that speaks the Redis protocol, on this machine only."""
+    server = TcpFakeServer(("127.0.0.1", 0), server_type="redis")
+    server.daemon_threads = True  # Do not wait for open connections when closing.
+    thread = threading.Thread(target=server.serve_forever, args=(0.01,), daemon=True)
+    thread.start()
+    yield f"redis://127.0.0.1:{server.server_address[1]}/0"
+    server.shutdown()
+    server.server_close()

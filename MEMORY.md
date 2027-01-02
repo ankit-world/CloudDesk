@@ -34,6 +34,7 @@ Durable facts for this repository. `CLAUDE.md` wins if this file drifts. Update 
 - 2027-01-01 - N1: `ENVIRONMENT` is `dev`, `staging`, or `prod`. Outside `dev`, settings refuse to load with the demo JWT secret or one shorter than 32 bytes.
 - 2027-01-01 - F14 (P1-3): `tests/conftest.py` clears inherited settings, ignores `.env`, sets the offline values, and blocks connections beyond loopback. Async tests need no marker and share one session event loop. Auth header fixtures arrive with Phase 3.
 - 2027-01-01 - F14 (P1-4): Makefile recipes use `uv run`, so they work in `cmd` and `sh`. The other `CLAUDE.md` §14 targets (`seed`, `ingest`, `demo`, `mcp`, `smoke`, `terraform-validate`) are added with the code they run. A test keeps `.env.example` equal to the settings class.
+- 2027-01-02 - N2 (P1-5): all code shares `get_redis()`, which returns text values. A blank `REDIS_URL` uses fakeredis, whose data is per process and lost on restart; outside `dev` this logs a warning. Calls time out after 2 seconds with one retry, so callers must handle `RedisError`.
 
 ## Roles
 
@@ -136,15 +137,15 @@ Cases live in `datasets/eval_cases.json` and each case needs a valid `expected_c
 
 Update each row in place. Do not mark a row done from intention.
 
-| Surface | State on 2027-01-01 |
+| Surface | State on 2027-01-02 |
 |---|---|
-| Implemented | P1-1: package layout, settings, JSON logging, ruff and pytest configuration. P1-2: FastAPI app (`backend/app/main.py`), health routes, request-id middleware, CORS. `/health/ready` checks configuration only. P1-3: offline pytest harness (`tests/conftest.py`). P1-4: `Makefile` (`setup`, `backend`, `test`, `lint`, `format`) and `.env.example`. No agents, RAG, database, sample data, or frontend. |
-| Validated locally | P1-1 to P1-4: unit and API tests and `ruff check` pass on Windows with Python 3.12. Health routes, request ids, and JSON access logs were also checked on a running uvicorn server. All Makefile targets except `backend` and `format` ran on Windows (`cmd` and Git Bash) and Linux; those two ran in Git Bash only. |
-| Git | P1-1 to P1-3 are merged into `development`. P1-4 is on `feature/makefile-env-example` and is not merged. |
+| Implemented | P1-1: package layout, settings, JSON logging, ruff and pytest configuration. P1-2: FastAPI app (`backend/app/main.py`), health routes, request-id middleware, CORS. `/health/ready` pings Redis and checks configuration for the rest. P1-3: offline pytest harness (`tests/conftest.py`). P1-4: `Makefile` (`setup`, `backend`, `test`, `lint`, `format`) and `.env.example`. P1-5: Redis client with fakeredis fallback (`backend/app/core/redis.py`). No agents, RAG, database, sample data, or frontend. |
+| Validated locally | P1-1 to P1-5: unit and API tests and `ruff check` pass on Windows with Python 3.12. Health routes, request ids, and JSON access logs were also checked on a running uvicorn server. All Makefile targets except `backend` and `format` ran on Windows (`cmd` and Git Bash) and Linux; those two ran in Git Bash only. The Redis client and readiness check were also run against a password-protected Redis 7 container. |
+| Git | P1-1 to P1-4 are merged into `development`. P1-5 is on `feature/redis-client` and is not merged. |
 | Cloud credentials | None used. |
 | Applied to a real account | Nothing. |
 | GitHub Actions | Workflow files are not in the repo. None have been executed. |
-| Phase plan | Phase 1 in progress (P1-1 to P1-3 merged, P1-4 in review, P1-5 not started; see `TASKS.md`). Phases 2-13 not started. |
+| Phase plan | Phase 1 in progress (P1-1 to P1-4 merged, P1-5 in review; see `TASKS.md`). Phases 2-13 not started. |
 | Earlier claim, not true here | Until 2027-01-01 this table said Phases 1 and 2 were implemented, with 68 offline tests passing, on branch `feat/Phase2_Persistence_and_demo_data`. Neither that branch nor that code is in this checkout or in its local copy of the remote branches. If the code exists elsewhere, bring it in and rerun its tests before restoring the claim. |
 
 ## Open questions from `CLAUDE.md` §20

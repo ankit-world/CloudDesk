@@ -26,7 +26,7 @@ Do not stack a branch on another feature branch. Merge the predecessors named un
 | P1-2 · Health routes and request-id middleware | `feature/backend-health-request-id` | Completed ✅ |
 | P1-3 · Offline pytest harness | `feature/test-harness-offline` | Completed ✅ |
 | P1-4 · Makefile and `.env.example` | `feature/makefile-env-example` | Completed ✅ |
-| P1-5 · Redis client with fakeredis fallback | `feature/redis-client` | Pending ❌ |
+| P1-5 · Redis client with fakeredis fallback | `feature/redis-client` | Completed ✅ |
 
 ---
 
@@ -34,6 +34,7 @@ Do not stack a branch on another feature branch. Merge the predecessors named un
 
 > Depends on: P1-1 and P1-3. Unblocks: Phases 3 to 9.
 > Merge order: P2-1 first. P2-2 and P2-3 in parallel after it. P2-4 after both.
+> P2-3 includes the async engine, sessions, `create_tables()`, and the database readiness check.
 > P2-4 includes the 15 knowledge articles and the generated `database/seed.sql`.
 
 | Task | Branch | Status |
@@ -282,7 +283,7 @@ P1 Runtime
 
 | Phase | Name | Tasks | Completed |
 |-------|------|-------|-----------|
-| 1 | Runtime skeleton | 5 | 4 |
+| 1 | Runtime skeleton | 5 | 5 |
 | 2 | Persistence and demo data | 4 | 0 |
 | 3 | Identity and request guards | 4 | 0 |
 | 4 | Support API | 4 | 0 |
@@ -296,4 +297,4 @@ P1 Runtime
 | 12 | Console shell | 5 | 0 |
 | 13 | Ticket workflow screen | 5 | 0 |
 | 14 | Evaluation and delivery | 8 | 0 |
-| **Total** | | **71** | **4** |
+| **Total** | | **71** | **5** |

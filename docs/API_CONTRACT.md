@@ -72,7 +72,7 @@ interface Readiness {
 }
 ```
 
-`/health/ready` pings Redis. The other checks look at configuration only until their clients exist.
+`/health/ready` queries the database and pings Redis. The other checks look at configuration only until their clients exist.
 `detail` never contains a URL, password or key. These routes need no token.
 
 ## 4. Auth

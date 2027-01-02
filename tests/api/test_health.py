@@ -30,7 +30,6 @@ def test_f14_health_does_not_depend_on_configuration(client_with, path):
 
 def test_f14_offline_defaults_are_ready(client_with):
     client = client_with(
-        database_url="sqlite+aiosqlite:///./data/support.db",
         redis_url="",
         vector_store="memory",
         llm_provider="fake",
@@ -63,7 +62,6 @@ def test_bad_configuration_is_degraded_without_leaking_it(client_with, check, se
 
 def test_external_services_are_ready_when_configured(client_with):
     response = client_with(
-        database_url="postgresql+asyncpg://user:hide-me@db/app",
         vector_store="qdrant",
         qdrant_url="https://qdrant.test?api_key=hide-me",
         llm_provider="anthropic",
@@ -71,6 +69,17 @@ def test_external_services_are_ready_when_configured(client_with):
     ).get("/health/ready")
     assert response.status_code == 200
     assert "hide-me" not in response.text
+
+
+def test_unreachable_database_is_degraded(client_with, closed_port, monkeypatch):
+    monkeypatch.setattr("app.services.health_service._PROBE_TIMEOUT_SECONDS", 0.2)
+    url = f"postgresql+asyncpg://user:hide-me@127.0.0.1:{closed_port}/app"
+    response = client_with(database_url=url).get("/health/ready")
+    assert response.status_code == 503
+    assert response.json()["checks"]["database"] == {
+        "ok": False,
+        "detail": "Database is not reachable or has no tables",
+    }
 
 
 def test_unreachable_redis_is_degraded(client_with, closed_port, monkeypatch):

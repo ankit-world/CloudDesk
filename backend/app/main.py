@@ -8,6 +8,7 @@ from fastapi.middleware.cors import CORSMiddleware
 
 from app.api import health
 from app.core.config import get_settings
+from app.core.database import close_database, create_tables
 from app.core.logging import setup_logging
 from app.core.redis import close_redis
 from app.middleware.request_id import REQUEST_ID_HEADER, RequestIdMiddleware
@@ -15,8 +16,12 @@ from app.middleware.request_id import REQUEST_ID_HEADER, RequestIdMiddleware
 
 @asynccontextmanager
 async def lifespan(_: FastAPI) -> AsyncIterator[None]:
-    yield
-    await close_redis()
+    try:
+        await create_tables()
+        yield
+    finally:
+        await close_redis()
+        await close_database()
 
 
 def create_app() -> FastAPI:
